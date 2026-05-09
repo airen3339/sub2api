@@ -131,8 +131,6 @@ describe('admin UsageView distribution metric toggles', () => {
     })
     getModelStats.mockResolvedValue({
       models: [],
-      start_date: '',
-      end_date: '',
     })
   })
 
