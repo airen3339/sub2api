@@ -67,6 +67,7 @@ type userProfileResponse struct {
 	LinuxDoBound      bool                                   `json:"linuxdo_bound"`
 	OIDCBound         bool                                   `json:"oidc_bound"`
 	WeChatBound       bool                                   `json:"wechat_bound"`
+	WeComBound        bool                                   `json:"wecom_bound"`
 	DingTalkBound     bool                                   `json:"dingtalk_bound"`
 }
 
@@ -529,6 +530,7 @@ func userProfileResponseFromService(user *service.User, identities service.UserI
 		LinuxDoBound:      identities.LinuxDo.Bound,
 		OIDCBound:         identities.OIDC.Bound,
 		WeChatBound:       identities.WeChat.Bound,
+		WeComBound:        identities.WeCom.Bound,
 		DingTalkBound:     identities.DingTalk.Bound,
 	}
 }
@@ -539,6 +541,7 @@ func userProfileBindingMap(identities service.UserIdentitySummarySet) map[string
 		"linuxdo":  identities.LinuxDo,
 		"oidc":     identities.OIDC,
 		"wechat":   identities.WeChat,
+		"wecom":    identities.WeCom,
 		"dingtalk": identities.DingTalk,
 	}
 }
@@ -588,7 +591,7 @@ func inferUserProfileSources(user *service.User, identities service.UserIdentity
 
 func thirdPartyIdentityProviders(identities service.UserIdentitySummarySet) []service.UserIdentitySummary {
 	out := make([]service.UserIdentitySummary, 0, 3)
-	for _, summary := range []service.UserIdentitySummary{identities.LinuxDo, identities.OIDC, identities.WeChat, identities.DingTalk} {
+	for _, summary := range []service.UserIdentitySummary{identities.LinuxDo, identities.OIDC, identities.WeChat, identities.WeCom, identities.DingTalk} {
 		if summary.Bound {
 			out = append(out, summary)
 		}

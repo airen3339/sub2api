@@ -1,12 +1,16 @@
 package repository
 
 import (
+	"context"
 	"fmt"
+	"net/http"
+	"net/url"
 	"strings"
 	"sync"
 	"time"
 
 	"github.com/Wei-Shaw/sub2api/internal/pkg/proxyurl"
+	resinpkg "github.com/Wei-Shaw/sub2api/internal/pkg/resin"
 
 	"github.com/imroc/req/v3"
 )
@@ -54,8 +58,28 @@ func getSharedReqClient(opts reqClientOptions) (*req.Client, error) {
 	if err != nil {
 		return nil, err
 	}
+	resinCfg, err := resinpkg.Parse(trimmed)
+	if err != nil {
+		return nil, err
+	}
+	if resinCfg != nil {
+		if !resinCfg.UsesSOCKS5ForwardProxy() {
+			trimmed = resinCfg.ForwardProxyBaseURL()
+		}
+	}
 	if trimmed != "" {
 		client.SetProxyURL(trimmed)
+		if resinCfg != nil && !resinCfg.UsesSOCKS5ForwardProxy() {
+			client.GetTransport().SetGetProxyConnectHeader(func(ctx context.Context, _ *url.URL, _ string) (http.Header, error) {
+				return resinCfg.ProxyConnectHeadersForContext(ctx), nil
+			})
+			client.GetTransport().WrapRoundTripFunc(func(rt http.RoundTripper) req.HttpRoundTripFunc {
+				wrapped := resinpkg.WrapForwardProxyRoundTripper(rt, resinCfg)
+				return func(req *http.Request) (*http.Response, error) {
+					return wrapped.RoundTrip(req)
+				}
+			})
+		}
 	}
 
 	actual, _ := sharedReqClients.LoadOrStore(key, client)

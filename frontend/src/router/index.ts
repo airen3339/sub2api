@@ -99,6 +99,26 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/auth/wecom/callback',
+    name: 'WeComOAuthCallback',
+    component: () => import('@/views/auth/WechatCallbackView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: 'WeCom OAuth Callback',
+      titleKey: 'auth.wecomCallbackPageTitle'
+    }
+  },
+  {
+    path: '/auth/wecom/mobile',
+    name: 'WeComMobileOAuth',
+    component: () => import('@/views/auth/WeComMobileOAuthView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: 'WeCom Mobile OAuth',
+      titleKey: 'auth.wecomCallbackPageTitle'
+    }
+  },
+  {
     path: '/auth/wechat/payment/callback',
     name: 'WeChatPaymentOAuthCallback',
     component: () => import('@/views/auth/WechatPaymentCallbackView.vue'),
@@ -697,6 +717,8 @@ const BACKEND_MODE_CALLBACK_PATHS = [
   '/auth/dingtalk/email-completion',
   '/auth/oidc/callback',
   '/auth/wechat/callback',
+  '/auth/wecom/callback',
+  '/auth/wecom/mobile',
   '/auth/wechat/payment/callback',
 ]
 const BACKEND_MODE_PENDING_AUTH_PATHS = ['/register', '/email-verify']

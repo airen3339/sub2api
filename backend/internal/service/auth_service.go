@@ -793,6 +793,8 @@ func authSourceSignupSettings(defaults *AuthSourceDefaultSettings, signupSource 
 		return defaults.OIDC, true
 	case "wechat":
 		return defaults.WeChat, true
+	case "wecom":
+		return defaults.WeCom, true
 	case "github":
 		return defaults.GitHub, true
 	case "google":
@@ -1020,6 +1022,8 @@ func inferLegacySignupSource(email string) string {
 		return "oidc"
 	case strings.HasSuffix(normalized, WeChatConnectSyntheticEmailDomain):
 		return "wechat"
+	case strings.HasSuffix(normalized, WeComConnectSyntheticEmailDomain):
+		return "wecom"
 	default:
 		return "email"
 	}
@@ -1109,6 +1113,7 @@ func isReservedEmail(email string) bool {
 	return strings.HasSuffix(normalized, LinuxDoConnectSyntheticEmailDomain) ||
 		strings.HasSuffix(normalized, OIDCConnectSyntheticEmailDomain) ||
 		strings.HasSuffix(normalized, WeChatConnectSyntheticEmailDomain) ||
+		strings.HasSuffix(normalized, WeComConnectSyntheticEmailDomain) ||
 		strings.HasSuffix(normalized, DingTalkConnectSyntheticEmailDomain)
 }
 
