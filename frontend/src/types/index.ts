@@ -1468,13 +1468,19 @@ export interface UserSpendingRankingItem {
   tokens: number
 }
 
-export interface UserSpendingRankingResponse {
+export interface TimeRangeMetadata {
+  start_date: string
+  end_date: string
+  start_time?: string
+  end_time?: string
+  period?: string
+}
+
+export interface UserSpendingRankingResponse extends TimeRangeMetadata {
   ranking: UserSpendingRankingItem[]
   total_actual_cost: number
   total_requests: number
   total_tokens: number
-  start_date: string
-  end_date: string
 }
 
 export interface ApiKeyUsageTrendPoint {
@@ -1581,6 +1587,7 @@ export interface UsageQueryParams {
   request_type?: UsageRequestType
   stream?: boolean
   billing_type?: number | null
+  period?: string
   start_date?: string
   end_date?: string
   sort_by?: string
