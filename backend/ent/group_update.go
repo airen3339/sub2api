@@ -616,6 +616,20 @@ func (_u *GroupUpdate) SetNillableMessagesDispatchModelConfig(v *domain.OpenAIMe
 	return _u
 }
 
+// SetAutoModeClassifierModel sets the "auto_mode_classifier_model" field.
+func (_u *GroupUpdate) SetAutoModeClassifierModel(v string) *GroupUpdate {
+	_u.mutation.SetAutoModeClassifierModel(v)
+	return _u
+}
+
+// SetNillableAutoModeClassifierModel sets the "auto_mode_classifier_model" field if the given value is not nil.
+func (_u *GroupUpdate) SetNillableAutoModeClassifierModel(v *string) *GroupUpdate {
+	if v != nil {
+		_u.SetAutoModeClassifierModel(*v)
+	}
+	return _u
+}
+
 // SetRpmLimit sets the "rpm_limit" field.
 func (_u *GroupUpdate) SetRpmLimit(v int) *GroupUpdate {
 	_u.mutation.ResetRpmLimit()
@@ -927,6 +941,11 @@ func (_u *GroupUpdate) check() error {
 			return &ValidationError{Name: "default_mapped_model", err: fmt.Errorf(`ent: validator failed for field "Group.default_mapped_model": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.AutoModeClassifierModel(); ok {
+		if err := group.AutoModeClassifierModelValidator(v); err != nil {
+			return &ValidationError{Name: "auto_mode_classifier_model", err: fmt.Errorf(`ent: validator failed for field "Group.auto_mode_classifier_model": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -1111,6 +1130,9 @@ func (_u *GroupUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.MessagesDispatchModelConfig(); ok {
 		_spec.SetField(group.FieldMessagesDispatchModelConfig, field.TypeJSON, value)
+	}
+	if value, ok := _u.mutation.AutoModeClassifierModel(); ok {
+		_spec.SetField(group.FieldAutoModeClassifierModel, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.RpmLimit(); ok {
 		_spec.SetField(group.FieldRpmLimit, field.TypeInt, value)
@@ -2012,6 +2034,20 @@ func (_u *GroupUpdateOne) SetNillableMessagesDispatchModelConfig(v *domain.OpenA
 	return _u
 }
 
+// SetAutoModeClassifierModel sets the "auto_mode_classifier_model" field.
+func (_u *GroupUpdateOne) SetAutoModeClassifierModel(v string) *GroupUpdateOne {
+	_u.mutation.SetAutoModeClassifierModel(v)
+	return _u
+}
+
+// SetNillableAutoModeClassifierModel sets the "auto_mode_classifier_model" field if the given value is not nil.
+func (_u *GroupUpdateOne) SetNillableAutoModeClassifierModel(v *string) *GroupUpdateOne {
+	if v != nil {
+		_u.SetAutoModeClassifierModel(*v)
+	}
+	return _u
+}
+
 // SetRpmLimit sets the "rpm_limit" field.
 func (_u *GroupUpdateOne) SetRpmLimit(v int) *GroupUpdateOne {
 	_u.mutation.ResetRpmLimit()
@@ -2336,6 +2372,11 @@ func (_u *GroupUpdateOne) check() error {
 			return &ValidationError{Name: "default_mapped_model", err: fmt.Errorf(`ent: validator failed for field "Group.default_mapped_model": %w`, err)}
 		}
 	}
+	if v, ok := _u.mutation.AutoModeClassifierModel(); ok {
+		if err := group.AutoModeClassifierModelValidator(v); err != nil {
+			return &ValidationError{Name: "auto_mode_classifier_model", err: fmt.Errorf(`ent: validator failed for field "Group.auto_mode_classifier_model": %w`, err)}
+		}
+	}
 	return nil
 }
 
@@ -2537,6 +2578,9 @@ func (_u *GroupUpdateOne) sqlSave(ctx context.Context) (_node *Group, err error)
 	}
 	if value, ok := _u.mutation.MessagesDispatchModelConfig(); ok {
 		_spec.SetField(group.FieldMessagesDispatchModelConfig, field.TypeJSON, value)
+	}
+	if value, ok := _u.mutation.AutoModeClassifierModel(); ok {
+		_spec.SetField(group.FieldAutoModeClassifierModel, field.TypeString, value)
 	}
 	if value, ok := _u.mutation.RpmLimit(); ok {
 		_spec.SetField(group.FieldRpmLimit, field.TypeInt, value)

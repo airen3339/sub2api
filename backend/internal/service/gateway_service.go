@@ -4483,6 +4483,23 @@ func (s *GatewayService) Forward(ctx context.Context, c *gin.Context, account *A
 	// 强制执行 cache_control 块数量限制（最多 4 个）
 	body = enforceCacheControlLimit(body)
 
+	// Claude Code Auto Mode 分类器模型改写：
+	// 当请求来自 Claude Code 客户端、非流式、未开启 thinking 时，
+	// 判定为 auto mode 分类器请求，改写为分组配置的廉价模型以节省 token 费用。
+	if isClaudeCode && !reqStream && !parsed.ThinkingEnabled {
+		if group, ok := ctx.Value(ctxkey.Group).(*Group); ok && IsGroupContextValid(group) && group.AutoModeClassifierModel != "" {
+			classifierModel := group.AutoModeClassifierModel
+			body = s.replaceModelInBody(body, classifierModel)
+			logger.LegacyPrintf("service.gateway", "Auto mode classifier model rewrite: %s -> %s (group: %s)", reqModel, classifierModel, group.Name)
+			reqModel = classifierModel
+			originalModel = classifierModel
+			if c != nil && c.Request != nil {
+				newCtx := context.WithValue(c.Request.Context(), ctxkey.Model, classifierModel)
+				c.Request = c.Request.WithContext(newCtx)
+			}
+		}
+	}
+
 	// 应用模型映射：
 	// - APIKey 账号：使用账号级别的显式映射（如果配置），否则透传原始模型名
 	// - OAuth/SetupToken 账号：使用 Anthropic 标准映射（短ID → 长ID）

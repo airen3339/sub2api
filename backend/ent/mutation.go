@@ -14901,6 +14901,7 @@ type GroupMutation struct {
 	require_privacy_set                     *bool
 	default_mapped_model                    *string
 	messages_dispatch_model_config          *domain.OpenAIMessagesDispatchModelConfig
+	auto_mode_classifier_model              *string
 	rpm_limit                               *int
 	addrpm_limit                            *int
 	clearedFields                           map[string]struct{}
@@ -16619,6 +16620,42 @@ func (m *GroupMutation) ResetMessagesDispatchModelConfig() {
 	m.messages_dispatch_model_config = nil
 }
 
+// SetAutoModeClassifierModel sets the "auto_mode_classifier_model" field.
+func (m *GroupMutation) SetAutoModeClassifierModel(s string) {
+	m.auto_mode_classifier_model = &s
+}
+
+// AutoModeClassifierModel returns the value of the "auto_mode_classifier_model" field in the mutation.
+func (m *GroupMutation) AutoModeClassifierModel() (r string, exists bool) {
+	v := m.auto_mode_classifier_model
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldAutoModeClassifierModel returns the old "auto_mode_classifier_model" field's value of the Group entity.
+// If the Group object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *GroupMutation) OldAutoModeClassifierModel(ctx context.Context) (v string, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldAutoModeClassifierModel is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldAutoModeClassifierModel requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldAutoModeClassifierModel: %w", err)
+	}
+	return oldValue.AutoModeClassifierModel, nil
+}
+
+// ResetAutoModeClassifierModel resets all changes to the "auto_mode_classifier_model" field.
+func (m *GroupMutation) ResetAutoModeClassifierModel() {
+	m.auto_mode_classifier_model = nil
+}
+
 // SetRpmLimit sets the "rpm_limit" field.
 func (m *GroupMutation) SetRpmLimit(i int) {
 	m.rpm_limit = &i
@@ -17033,7 +17070,7 @@ func (m *GroupMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *GroupMutation) Fields() []string {
-	fields := make([]string, 0, 34)
+	fields := make([]string, 0, 35)
 	if m.created_at != nil {
 		fields = append(fields, group.FieldCreatedAt)
 	}
@@ -17133,6 +17170,9 @@ func (m *GroupMutation) Fields() []string {
 	if m.messages_dispatch_model_config != nil {
 		fields = append(fields, group.FieldMessagesDispatchModelConfig)
 	}
+	if m.auto_mode_classifier_model != nil {
+		fields = append(fields, group.FieldAutoModeClassifierModel)
+	}
 	if m.rpm_limit != nil {
 		fields = append(fields, group.FieldRpmLimit)
 	}
@@ -17210,6 +17250,8 @@ func (m *GroupMutation) Field(name string) (ent.Value, bool) {
 		return m.DefaultMappedModel()
 	case group.FieldMessagesDispatchModelConfig:
 		return m.MessagesDispatchModelConfig()
+	case group.FieldAutoModeClassifierModel:
+		return m.AutoModeClassifierModel()
 	case group.FieldRpmLimit:
 		return m.RpmLimit()
 	}
@@ -17287,6 +17329,8 @@ func (m *GroupMutation) OldField(ctx context.Context, name string) (ent.Value, e
 		return m.OldDefaultMappedModel(ctx)
 	case group.FieldMessagesDispatchModelConfig:
 		return m.OldMessagesDispatchModelConfig(ctx)
+	case group.FieldAutoModeClassifierModel:
+		return m.OldAutoModeClassifierModel(ctx)
 	case group.FieldRpmLimit:
 		return m.OldRpmLimit(ctx)
 	}
@@ -17528,6 +17572,13 @@ func (m *GroupMutation) SetField(name string, value ent.Value) error {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetMessagesDispatchModelConfig(v)
+		return nil
+	case group.FieldAutoModeClassifierModel:
+		v, ok := value.(string)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetAutoModeClassifierModel(v)
 		return nil
 	case group.FieldRpmLimit:
 		v, ok := value.(int)
@@ -17911,6 +17962,9 @@ func (m *GroupMutation) ResetField(name string) error {
 		return nil
 	case group.FieldMessagesDispatchModelConfig:
 		m.ResetMessagesDispatchModelConfig()
+		return nil
+	case group.FieldAutoModeClassifierModel:
+		m.ResetAutoModeClassifierModel()
 		return nil
 	case group.FieldRpmLimit:
 		m.ResetRpmLimit()
