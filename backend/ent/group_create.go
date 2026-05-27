@@ -467,6 +467,20 @@ func (_c *GroupCreate) SetNillableMessagesDispatchModelConfig(v *domain.OpenAIMe
 	return _c
 }
 
+// SetAutoModeClassifierModel sets the "auto_mode_classifier_model" field.
+func (_c *GroupCreate) SetAutoModeClassifierModel(v string) *GroupCreate {
+	_c.mutation.SetAutoModeClassifierModel(v)
+	return _c
+}
+
+// SetNillableAutoModeClassifierModel sets the "auto_mode_classifier_model" field if the given value is not nil.
+func (_c *GroupCreate) SetNillableAutoModeClassifierModel(v *string) *GroupCreate {
+	if v != nil {
+		_c.SetAutoModeClassifierModel(*v)
+	}
+	return _c
+}
+
 // SetRpmLimit sets the "rpm_limit" field.
 func (_c *GroupCreate) SetRpmLimit(v int) *GroupCreate {
 	_c.mutation.SetRpmLimit(v)
@@ -698,6 +712,10 @@ func (_c *GroupCreate) defaults() error {
 		v := group.DefaultMessagesDispatchModelConfig
 		_c.mutation.SetMessagesDispatchModelConfig(v)
 	}
+	if _, ok := _c.mutation.AutoModeClassifierModel(); !ok {
+		v := group.DefaultAutoModeClassifierModel
+		_c.mutation.SetAutoModeClassifierModel(v)
+	}
 	if _, ok := _c.mutation.RpmLimit(); !ok {
 		v := group.DefaultRpmLimit
 		_c.mutation.SetRpmLimit(v)
@@ -797,6 +815,14 @@ func (_c *GroupCreate) check() error {
 	}
 	if _, ok := _c.mutation.MessagesDispatchModelConfig(); !ok {
 		return &ValidationError{Name: "messages_dispatch_model_config", err: errors.New(`ent: missing required field "Group.messages_dispatch_model_config"`)}
+	}
+	if _, ok := _c.mutation.AutoModeClassifierModel(); !ok {
+		return &ValidationError{Name: "auto_mode_classifier_model", err: errors.New(`ent: missing required field "Group.auto_mode_classifier_model"`)}
+	}
+	if v, ok := _c.mutation.AutoModeClassifierModel(); ok {
+		if err := group.AutoModeClassifierModelValidator(v); err != nil {
+			return &ValidationError{Name: "auto_mode_classifier_model", err: fmt.Errorf(`ent: validator failed for field "Group.auto_mode_classifier_model": %w`, err)}
+		}
 	}
 	if _, ok := _c.mutation.RpmLimit(); !ok {
 		return &ValidationError{Name: "rpm_limit", err: errors.New(`ent: missing required field "Group.rpm_limit"`)}
@@ -959,6 +985,10 @@ func (_c *GroupCreate) createSpec() (*Group, *sqlgraph.CreateSpec) {
 	if value, ok := _c.mutation.MessagesDispatchModelConfig(); ok {
 		_spec.SetField(group.FieldMessagesDispatchModelConfig, field.TypeJSON, value)
 		_node.MessagesDispatchModelConfig = value
+	}
+	if value, ok := _c.mutation.AutoModeClassifierModel(); ok {
+		_spec.SetField(group.FieldAutoModeClassifierModel, field.TypeString, value)
+		_node.AutoModeClassifierModel = value
 	}
 	if value, ok := _c.mutation.RpmLimit(); ok {
 		_spec.SetField(group.FieldRpmLimit, field.TypeInt, value)
@@ -1642,6 +1672,18 @@ func (u *GroupUpsert) UpdateMessagesDispatchModelConfig() *GroupUpsert {
 	return u
 }
 
+// SetAutoModeClassifierModel sets the "auto_mode_classifier_model" field.
+func (u *GroupUpsert) SetAutoModeClassifierModel(v string) *GroupUpsert {
+	u.Set(group.FieldAutoModeClassifierModel, v)
+	return u
+}
+
+// UpdateAutoModeClassifierModel sets the "auto_mode_classifier_model" field to the value that was provided on create.
+func (u *GroupUpsert) UpdateAutoModeClassifierModel() *GroupUpsert {
+	u.SetExcluded(group.FieldAutoModeClassifierModel)
+	return u
+}
+
 // SetRpmLimit sets the "rpm_limit" field.
 func (u *GroupUpsert) SetRpmLimit(v int) *GroupUpsert {
 	u.Set(group.FieldRpmLimit, v)
@@ -2311,6 +2353,20 @@ func (u *GroupUpsertOne) SetMessagesDispatchModelConfig(v domain.OpenAIMessagesD
 func (u *GroupUpsertOne) UpdateMessagesDispatchModelConfig() *GroupUpsertOne {
 	return u.Update(func(s *GroupUpsert) {
 		s.UpdateMessagesDispatchModelConfig()
+	})
+}
+
+// SetAutoModeClassifierModel sets the "auto_mode_classifier_model" field.
+func (u *GroupUpsertOne) SetAutoModeClassifierModel(v string) *GroupUpsertOne {
+	return u.Update(func(s *GroupUpsert) {
+		s.SetAutoModeClassifierModel(v)
+	})
+}
+
+// UpdateAutoModeClassifierModel sets the "auto_mode_classifier_model" field to the value that was provided on create.
+func (u *GroupUpsertOne) UpdateAutoModeClassifierModel() *GroupUpsertOne {
+	return u.Update(func(s *GroupUpsert) {
+		s.UpdateAutoModeClassifierModel()
 	})
 }
 
@@ -3152,6 +3208,20 @@ func (u *GroupUpsertBulk) SetMessagesDispatchModelConfig(v domain.OpenAIMessages
 func (u *GroupUpsertBulk) UpdateMessagesDispatchModelConfig() *GroupUpsertBulk {
 	return u.Update(func(s *GroupUpsert) {
 		s.UpdateMessagesDispatchModelConfig()
+	})
+}
+
+// SetAutoModeClassifierModel sets the "auto_mode_classifier_model" field.
+func (u *GroupUpsertBulk) SetAutoModeClassifierModel(v string) *GroupUpsertBulk {
+	return u.Update(func(s *GroupUpsert) {
+		s.SetAutoModeClassifierModel(v)
+	})
+}
+
+// UpdateAutoModeClassifierModel sets the "auto_mode_classifier_model" field to the value that was provided on create.
+func (u *GroupUpsertBulk) UpdateAutoModeClassifierModel() *GroupUpsertBulk {
+	return u.Update(func(s *GroupUpsert) {
+		s.UpdateAutoModeClassifierModel()
 	})
 }
 

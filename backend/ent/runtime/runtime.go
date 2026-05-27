@@ -870,8 +870,14 @@ func init() {
 	groupDescMessagesDispatchModelConfig := groupFields[29].Descriptor()
 	// group.DefaultMessagesDispatchModelConfig holds the default value on creation for the messages_dispatch_model_config field.
 	group.DefaultMessagesDispatchModelConfig = groupDescMessagesDispatchModelConfig.Default.(domain.OpenAIMessagesDispatchModelConfig)
+	// groupDescAutoModeClassifierModel is the schema descriptor for auto_mode_classifier_model field.
+	groupDescAutoModeClassifierModel := groupFields[30].Descriptor()
+	// group.DefaultAutoModeClassifierModel holds the default value on creation for the auto_mode_classifier_model field.
+	group.DefaultAutoModeClassifierModel = groupDescAutoModeClassifierModel.Default.(string)
+	// group.AutoModeClassifierModelValidator is a validator for the "auto_mode_classifier_model" field. It is called by the builders before save.
+	group.AutoModeClassifierModelValidator = groupDescAutoModeClassifierModel.Validators[0].(func(string) error)
 	// groupDescRpmLimit is the schema descriptor for rpm_limit field.
-	groupDescRpmLimit := groupFields[30].Descriptor()
+	groupDescRpmLimit := groupFields[31].Descriptor()
 	// group.DefaultRpmLimit holds the default value on creation for the rpm_limit field.
 	group.DefaultRpmLimit = groupDescRpmLimit.Default.(int)
 	idempotencyrecordMixin := schema.IdempotencyRecord{}.Mixin()
