@@ -3363,6 +3363,14 @@ export default {
         weightHint: '用于负载均衡的权重值',
         statusLabel: '状态'
       },
+      fields: {
+        codexCliVersion: 'Codex CLI 版本',
+        codexCliVersionAdvanced: '高级 / Codex CLI 版本',
+        codexCliVersionInheritHint: '留空继承全局设置；填写后仅改写 codex_cli_rs 的版本号片段。',
+        codexCliVersionInheritPlaceholder: '留空继承全局设置',
+        codexCliVersionLegacyWarning: '已配置完整 UA 字段，优先级最高，本字段无效',
+        codexCliVersionInvalid: '版本号格式应为 X.Y.Z，可附加 -beta.1 这类预发布标记。'
+      },
       filters: {
         platform: '平台',
         allPlatforms: '全部平台',
@@ -5753,6 +5761,10 @@ export default {
         antigravityUserAgentVersion: 'Antigravity UA 版本',
         antigravityUserAgentVersionPlaceholder: '1.23.2',
         antigravityUserAgentVersionHint: '留空时使用 ANTIGRAVITY_USER_AGENT_VERSION 或内置默认值 1.23.2；填写后后台设置优先。',
+        openaiCodexCliVersion: 'Codex CLI 版本固定',
+        openaiCodexCliVersionPlaceholder: '0.131.0',
+        openaiCodexCliVersionHint: '留空 = 透传下游 UA 原版本号\n填值 = 将下游 codex_cli_rs/X.Y.Z 的版本号统一改写为此值\n仅影响 originator 为 codex_cli_rs 的流量，其它客户端原样透传',
+        openaiCodexCliVersionInvalid: '版本号格式应为 X.Y.Z，可附加 -beta.1 这类预发布标记。',
         openaiCodexUserAgent: 'OpenAI Codex UA',
         openaiCodexUserAgentPlaceholder: 'codex-tui/0.125.0 (Ubuntu 22.4.0; x86_64) xterm-256color (codex-tui; 0.125.0)',
         openaiCodexUserAgentHint: '用于规避 OpenAI 上游 Cloudflare 对浏览器 UA 的访问质询。仅在检测到客户端 User-Agent 为浏览器（Mozilla/...）时生效，其他客户端原样透传。留空使用内置默认值。',

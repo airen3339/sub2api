@@ -3282,6 +3282,15 @@ export default {
       failedToDelete: 'Failed to delete account',
       failedToClearRateLimit: 'Failed to clear rate limit',
       deleteConfirm: "Are you sure you want to delete '{name}'? This action cannot be undone.",
+      fields: {
+        codexCliVersion: 'Codex CLI Version',
+        codexCliVersionAdvanced: 'Advanced / Codex CLI Version',
+        codexCliVersionInheritHint:
+          'Leave empty to inherit the global setting; when set, only the codex_cli_rs version segment is rewritten.',
+        codexCliVersionInheritPlaceholder: 'Leave empty to inherit global',
+        codexCliVersionLegacyWarning: 'A full UA field is configured and has highest priority, so this field is ignored.',
+        codexCliVersionInvalid: 'Version must be X.Y.Z, optionally with a prerelease suffix such as -beta.1.'
+      },
       // Create/Edit Account Modal
       platform: 'Platform',
       accountName: 'Account Name',
@@ -5597,6 +5606,10 @@ export default {
         antigravityUserAgentVersion: 'Antigravity UA Version',
         antigravityUserAgentVersionPlaceholder: '1.23.2',
         antigravityUserAgentVersionHint: 'Leave empty to use ANTIGRAVITY_USER_AGENT_VERSION or the built-in default 1.23.2; when set, the admin setting takes precedence.',
+        openaiCodexCliVersion: 'Codex CLI Version Pinning',
+        openaiCodexCliVersionPlaceholder: '0.131.0',
+        openaiCodexCliVersionHint: 'Empty = pass through the downstream UA version\nSet = rewrite downstream codex_cli_rs/X.Y.Z to this version\nOnly affects codex_cli_rs traffic; other clients pass through unchanged',
+        openaiCodexCliVersionInvalid: 'Version must be X.Y.Z, optionally with a prerelease suffix such as -beta.1.',
         openaiCodexUserAgent: 'OpenAI Codex UA',
         openaiCodexUserAgentPlaceholder: 'codex-tui/0.125.0 (Ubuntu 22.4.0; x86_64) xterm-256color (codex-tui; 0.125.0)',
         openaiCodexUserAgentHint: 'Used to bypass Cloudflare browser-UA challenges on the OpenAI upstream. Only applies when the client User-Agent is detected as a browser (Mozilla/...). Leave empty to use the built-in default.',
