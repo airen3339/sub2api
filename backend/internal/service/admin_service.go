@@ -189,15 +189,16 @@ type AdminBoundAuthIdentityChannel struct {
 }
 
 type CreateGroupInput struct {
-	Name             string
-	Description      string
-	Platform         string
-	RateMultiplier   float64
-	IsExclusive      bool
-	SubscriptionType string   // standard/subscription
-	DailyLimitUSD    *float64 // 日限额 (USD)
-	WeeklyLimitUSD   *float64 // 周限额 (USD)
-	MonthlyLimitUSD  *float64 // 月限额 (USD)
+	Name                  string
+	Description           string
+	Platform              string
+	RateMultiplier        float64
+	DisplayRateMultiplier float64
+	IsExclusive           bool
+	SubscriptionType      string   // standard/subscription
+	DailyLimitUSD         *float64 // 日限额 (USD)
+	WeeklyLimitUSD        *float64 // 周限额 (USD)
+	MonthlyLimitUSD       *float64 // 月限额 (USD)
 	// 图片生成计费配置（仅 antigravity 平台使用）
 	AllowImageGeneration bool
 	ImageRateIndependent bool
@@ -223,22 +224,27 @@ type CreateGroupInput struct {
 	MessagesDispatchModelConfig OpenAIMessagesDispatchModelConfig
 	ModelsListConfig            GroupModelsListConfig
 	// RPMLimit 分组 RPM 上限（0 = 不限制）
-	RPMLimit int
+	RPMLimit            int
+	OAuth5hPausePercent *float64
+	OAuth5hPauseAmount  *float64
+	OAuth7dPausePercent *float64
+	OAuth7dPauseAmount  *float64
 	// 从指定分组复制账号（创建分组后在同一事务内绑定）
 	CopyAccountsFromGroupIDs []int64
 }
 
 type UpdateGroupInput struct {
-	Name             string
-	Description      string
-	Platform         string
-	RateMultiplier   *float64 // 使用指针以支持设置为0
-	IsExclusive      *bool
-	Status           string
-	SubscriptionType string   // standard/subscription
-	DailyLimitUSD    *float64 // 日限额 (USD)
-	WeeklyLimitUSD   *float64 // 周限额 (USD)
-	MonthlyLimitUSD  *float64 // 月限额 (USD)
+	Name                  string
+	Description           string
+	Platform              string
+	RateMultiplier        *float64 // 使用指针以支持设置为0
+	DisplayRateMultiplier *float64
+	IsExclusive           *bool
+	Status                string
+	SubscriptionType      string   // standard/subscription
+	DailyLimitUSD         *float64 // 日限额 (USD)
+	WeeklyLimitUSD        *float64 // 周限额 (USD)
+	MonthlyLimitUSD       *float64 // 月限额 (USD)
 	// 图片生成计费配置（仅 antigravity 平台使用）
 	AllowImageGeneration *bool
 	ImageRateIndependent *bool
@@ -264,7 +270,11 @@ type UpdateGroupInput struct {
 	MessagesDispatchModelConfig *OpenAIMessagesDispatchModelConfig
 	ModelsListConfig            *GroupModelsListConfig
 	// RPMLimit 分组 RPM 上限（0 = 不限制），nil 表示未提供不改动。
-	RPMLimit *int
+	RPMLimit            *int
+	OAuth5hPausePercent *float64
+	OAuth5hPauseAmount  *float64
+	OAuth7dPausePercent *float64
+	OAuth7dPauseAmount  *float64
 	// 从指定分组复制账号（同步操作：先清空当前分组的账号绑定，再绑定源分组的账号）
 	CopyAccountsFromGroupIDs []int64
 }
@@ -1679,6 +1689,10 @@ func (s *adminServiceImpl) CreateGroup(ctx context.Context, input *CreateGroupIn
 	if input.RateMultiplier <= 0 {
 		return nil, errors.New("rate_multiplier must be > 0")
 	}
+	displayRateMultiplier := input.DisplayRateMultiplier
+	if displayRateMultiplier <= 0 {
+		displayRateMultiplier = input.RateMultiplier
+	}
 
 	platform := input.Platform
 	if platform == "" {
@@ -1767,6 +1781,7 @@ func (s *adminServiceImpl) CreateGroup(ctx context.Context, input *CreateGroupIn
 		Description:                     input.Description,
 		Platform:                        platform,
 		RateMultiplier:                  input.RateMultiplier,
+		DisplayRateMultiplier:           displayRateMultiplier,
 		IsExclusive:                     input.IsExclusive,
 		Status:                          StatusActive,
 		SubscriptionType:                subscriptionType,
@@ -1792,6 +1807,10 @@ func (s *adminServiceImpl) CreateGroup(ctx context.Context, input *CreateGroupIn
 		MessagesDispatchModelConfig:     normalizeOpenAIMessagesDispatchModelConfig(input.MessagesDispatchModelConfig),
 		ModelsListConfig:                normalizeGroupModelsListConfig(input.ModelsListConfig),
 		RPMLimit:                        input.RPMLimit,
+		OAuth5hPausePercent:             normalizePositiveFloatPtr(input.OAuth5hPausePercent),
+		OAuth5hPauseAmount:              normalizePositiveFloatPtr(input.OAuth5hPauseAmount),
+		OAuth7dPausePercent:             normalizePositiveFloatPtr(input.OAuth7dPausePercent),
+		OAuth7dPauseAmount:              normalizePositiveFloatPtr(input.OAuth7dPauseAmount),
 	}
 	sanitizeGroupMessagesDispatchFields(group)
 	if err := s.groupRepo.Create(ctx, group); err != nil {
@@ -1844,6 +1863,13 @@ func normalizePrice(price *float64) *float64 {
 		return nil
 	}
 	return price
+}
+
+func normalizePositiveFloatPtr(value *float64) *float64 {
+	if value == nil || *value <= 0 {
+		return nil
+	}
+	return value
 }
 
 // validateFallbackGroup 校验降级分组的有效性
@@ -1935,6 +1961,12 @@ func (s *adminServiceImpl) UpdateGroup(ctx context.Context, id int64, input *Upd
 			return nil, errors.New("rate_multiplier must be > 0")
 		}
 		group.RateMultiplier = *input.RateMultiplier
+	}
+	if input.DisplayRateMultiplier != nil {
+		if *input.DisplayRateMultiplier <= 0 {
+			return nil, errors.New("display_rate_multiplier must be > 0")
+		}
+		group.DisplayRateMultiplier = *input.DisplayRateMultiplier
 	}
 	if input.IsExclusive != nil {
 		group.IsExclusive = *input.IsExclusive
@@ -2044,6 +2076,10 @@ func (s *adminServiceImpl) UpdateGroup(ctx context.Context, id int64, input *Upd
 	if input.RPMLimit != nil {
 		group.RPMLimit = *input.RPMLimit
 	}
+	group.OAuth5hPausePercent = normalizePositiveFloatPtr(input.OAuth5hPausePercent)
+	group.OAuth5hPauseAmount = normalizePositiveFloatPtr(input.OAuth5hPauseAmount)
+	group.OAuth7dPausePercent = normalizePositiveFloatPtr(input.OAuth7dPausePercent)
+	group.OAuth7dPauseAmount = normalizePositiveFloatPtr(input.OAuth7dPauseAmount)
 	sanitizeGroupMessagesDispatchFields(group)
 
 	if err := s.groupRepo.Update(ctx, group); err != nil {

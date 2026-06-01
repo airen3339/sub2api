@@ -185,6 +185,12 @@
             >
           </template>
 
+          <template #cell-display_rate_multiplier="{ value }">
+            <span class="text-sm text-gray-700 dark:text-gray-300"
+              >{{ value }}x</span
+            >
+          </template>
+
           <template #cell-is_exclusive="{ value }">
             <span :class="['badge', value ? 'badge-primary' : 'badge-gray']">
               {{
@@ -498,6 +504,22 @@
           <p class="input-hint">{{ t("admin.groups.rateMultiplierHint") }}</p>
         </div>
         <div>
+          <label class="input-label">{{
+            t("admin.groups.form.displayRateMultiplier")
+          }}</label>
+          <input
+            v-model.number="createForm.display_rate_multiplier"
+            type="number"
+            step="0.001"
+            min="0.001"
+            required
+            class="input"
+          />
+          <p class="input-hint">
+            {{ t("admin.groups.displayRateMultiplierHint") }}
+          </p>
+        </div>
+        <div>
           <label class="input-label">{{ t("admin.groups.form.rpmLimit") }}</label>
           <input
             v-model.number="createForm.rpm_limit"
@@ -508,6 +530,37 @@
             :placeholder="t('admin.groups.form.rpmLimitPlaceholder')"
           />
           <p class="input-hint">{{ t("admin.groups.form.rpmLimitHint") }}</p>
+        </div>
+        <div
+          v-if="createForm.platform === 'openai' || createForm.platform === 'anthropic'"
+          class="md:col-span-2"
+        >
+          <div class="rounded-lg border border-gray-200 p-4 dark:border-dark-600">
+            <h3 class="input-label mb-1 text-base font-semibold">
+              {{ t("admin.groups.form.oauthPauseTitle") }}
+            </h3>
+            <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
+              {{ t("admin.groups.form.oauthPauseHint") }}
+            </p>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
+              <div>
+                <label class="input-label">{{ t("admin.groups.form.oauth5hPausePercent") }}</label>
+                <input v-model.number="createForm.oauth_5h_pause_percent" type="number" min="0" max="100" step="0.1" class="input" />
+              </div>
+              <div>
+                <label class="input-label">{{ t("admin.groups.form.oauth5hPauseAmount") }}</label>
+                <input v-model.number="createForm.oauth_5h_pause_amount_usd" type="number" min="0" step="0.01" class="input" />
+              </div>
+              <div>
+                <label class="input-label">{{ t("admin.groups.form.oauth7dPausePercent") }}</label>
+                <input v-model.number="createForm.oauth_7d_pause_percent" type="number" min="0" max="100" step="0.1" class="input" />
+              </div>
+              <div>
+                <label class="input-label">{{ t("admin.groups.form.oauth7dPauseAmount") }}</label>
+                <input v-model.number="createForm.oauth_7d_pause_amount_usd" type="number" min="0" step="0.01" class="input" />
+              </div>
+            </div>
+          </div>
         </div>
         <div
           v-if="createForm.subscription_type !== 'subscription'"
@@ -1784,6 +1837,22 @@
           />
         </div>
         <div>
+          <label class="input-label">{{
+            t("admin.groups.form.displayRateMultiplier")
+          }}</label>
+          <input
+            v-model.number="editForm.display_rate_multiplier"
+            type="number"
+            step="0.001"
+            min="0.001"
+            required
+            class="input"
+          />
+          <p class="input-hint">
+            {{ t("admin.groups.displayRateMultiplierHint") }}
+          </p>
+        </div>
+        <div>
           <label class="input-label">{{ t("admin.groups.form.rpmLimit") }}</label>
           <input
             v-model.number="editForm.rpm_limit"
@@ -1794,6 +1863,37 @@
             :placeholder="t('admin.groups.form.rpmLimitPlaceholder')"
           />
           <p class="input-hint">{{ t("admin.groups.form.rpmLimitHint") }}</p>
+        </div>
+        <div
+          v-if="editForm.platform === 'openai' || editForm.platform === 'anthropic'"
+          class="md:col-span-2"
+        >
+          <div class="rounded-lg border border-gray-200 p-4 dark:border-dark-600">
+            <h3 class="input-label mb-1 text-base font-semibold">
+              {{ t("admin.groups.form.oauthPauseTitle") }}
+            </h3>
+            <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
+              {{ t("admin.groups.form.oauthPauseHint") }}
+            </p>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
+              <div>
+                <label class="input-label">{{ t("admin.groups.form.oauth5hPausePercent") }}</label>
+                <input v-model.number="editForm.oauth_5h_pause_percent" type="number" min="0" max="100" step="0.1" class="input" />
+              </div>
+              <div>
+                <label class="input-label">{{ t("admin.groups.form.oauth5hPauseAmount") }}</label>
+                <input v-model.number="editForm.oauth_5h_pause_amount_usd" type="number" min="0" step="0.01" class="input" />
+              </div>
+              <div>
+                <label class="input-label">{{ t("admin.groups.form.oauth7dPausePercent") }}</label>
+                <input v-model.number="editForm.oauth_7d_pause_percent" type="number" min="0" max="100" step="0.1" class="input" />
+              </div>
+              <div>
+                <label class="input-label">{{ t("admin.groups.form.oauth7dPauseAmount") }}</label>
+                <input v-model.number="editForm.oauth_7d_pause_amount_usd" type="number" min="0" step="0.01" class="input" />
+              </div>
+            </div>
+          </div>
         </div>
         <div v-if="editForm.subscription_type !== 'subscription'">
           <div class="mb-1.5 flex items-center gap-1">
@@ -3101,6 +3201,11 @@ const columns = computed<Column[]>(() => [
     sortable: true,
   },
   {
+    key: "display_rate_multiplier",
+    label: t("admin.groups.columns.displayRateMultiplier"),
+    sortable: false,
+  },
+  {
     key: "is_exclusive",
     label: t("admin.groups.columns.type"),
     sortable: true,
@@ -3328,6 +3433,7 @@ const createForm = reactive({
   description: "",
   platform: "anthropic" as GroupPlatform,
   rate_multiplier: 1.0,
+  display_rate_multiplier: 1.0,
   is_exclusive: false,
   subscription_type: "standard" as SubscriptionType,
   daily_limit_usd: null as number | null,
@@ -3363,6 +3469,10 @@ const createForm = reactive({
   copy_accounts_from_group_ids: [] as number[],
   // 分组级 RPM 限制（每用户每分钟最大请求数；0 = 不限制）
   rpm_limit: 0 as number,
+  oauth_5h_pause_percent: null as number | null,
+  oauth_5h_pause_amount_usd: null as number | null,
+  oauth_7d_pause_percent: null as number | null,
+  oauth_7d_pause_amount_usd: null as number | null,
 });
 
 // 简单账号类型（用于模型路由选择）
@@ -3658,6 +3768,7 @@ const editForm = reactive({
   description: "",
   platform: "anthropic" as GroupPlatform,
   rate_multiplier: 1.0,
+  display_rate_multiplier: 1.0,
   is_exclusive: false,
   status: "active" as "active" | "inactive",
   subscription_type: "standard" as SubscriptionType,
@@ -3695,6 +3806,10 @@ const editForm = reactive({
   copy_accounts_from_group_ids: [] as number[],
   // 分组级 RPM 限制（每用户每分钟最大请求数；0 = 不限制）
   rpm_limit: 0 as number,
+  oauth_5h_pause_percent: null as number | null,
+  oauth_5h_pause_amount_usd: null as number | null,
+  oauth_7d_pause_percent: null as number | null,
+  oauth_7d_pause_amount_usd: null as number | null,
 });
 
 type ImagePricingFormState = {
@@ -3911,6 +4026,7 @@ const closeCreateModal = () => {
   createForm.description = "";
   createForm.platform = "anthropic";
   createForm.rate_multiplier = 1.0;
+  createForm.display_rate_multiplier = 1.0;
   createForm.is_exclusive = false;
   createForm.subscription_type = "standard";
   createForm.daily_limit_usd = null;
@@ -3933,6 +4049,10 @@ const closeCreateModal = () => {
   createForm.copy_accounts_from_group_ids = [];
   createForm.rpm_limit = 0;
   resetModelsListState(createModelsListState);
+  createForm.oauth_5h_pause_percent = null;
+  createForm.oauth_5h_pause_amount_usd = null;
+  createForm.oauth_7d_pause_percent = null;
+  createForm.oauth_7d_pause_amount_usd = null;
   createModelRoutingRules.value = [];
 };
 
@@ -3963,6 +4083,16 @@ const normalizeImageRateMultiplier = (
   }
   const parsed = Number(value);
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : 1;
+};
+
+const normalizePositiveOptionalNumber = (
+  value: number | string | null | undefined,
+): number | null => {
+  if (value === null || value === undefined || value === "") {
+    return null;
+  }
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 };
 
 const handleCreateGroup = async () => {
@@ -4011,6 +4141,10 @@ const handleCreateGroup = async () => {
     requestData.image_rate_multiplier = normalizeImageRateMultiplier(
       requestData.image_rate_multiplier,
     );
+    requestData.oauth_5h_pause_percent = normalizePositiveOptionalNumber(requestData.oauth_5h_pause_percent);
+    requestData.oauth_5h_pause_amount_usd = normalizePositiveOptionalNumber(requestData.oauth_5h_pause_amount_usd);
+    requestData.oauth_7d_pause_percent = normalizePositiveOptionalNumber(requestData.oauth_7d_pause_percent);
+    requestData.oauth_7d_pause_amount_usd = normalizePositiveOptionalNumber(requestData.oauth_7d_pause_amount_usd);
     await adminAPI.groups.create(requestData);
     appStore.showSuccess(t("admin.groups.groupCreated"));
     closeCreateModal();
@@ -4036,6 +4170,8 @@ const handleEdit = async (group: AdminGroup) => {
   editForm.description = group.description || "";
   editForm.platform = group.platform;
   editForm.rate_multiplier = group.rate_multiplier;
+  editForm.display_rate_multiplier =
+    group.display_rate_multiplier ?? group.rate_multiplier;
   editForm.is_exclusive = group.is_exclusive;
   editForm.status = group.status;
   editForm.subscription_type = group.subscription_type || "standard";
@@ -4075,6 +4211,10 @@ const handleEdit = async (group: AdminGroup) => {
   editForm.copy_accounts_from_group_ids = []; // 复制账号字段每次编辑时重置为空
   editForm.rpm_limit = group.rpm_limit ?? 0;
   resetModelsListState(editModelsListState, group.models_list_config);
+  editForm.oauth_5h_pause_percent = group.oauth_5h_pause_percent ?? null;
+  editForm.oauth_5h_pause_amount_usd = group.oauth_5h_pause_amount_usd ?? null;
+  editForm.oauth_7d_pause_percent = group.oauth_7d_pause_percent ?? null;
+  editForm.oauth_7d_pause_amount_usd = group.oauth_7d_pause_amount_usd ?? null;
   // 加载模型路由规则（异步加载账号名称）
   editModelRoutingRules.value = await convertApiFormatToRoutingRules(
     group.model_routing,
@@ -4150,6 +4290,10 @@ const handleUpdateGroup = async () => {
     payload.image_rate_multiplier = normalizeImageRateMultiplier(
       payload.image_rate_multiplier,
     );
+    payload.oauth_5h_pause_percent = normalizePositiveOptionalNumber(payload.oauth_5h_pause_percent);
+    payload.oauth_5h_pause_amount_usd = normalizePositiveOptionalNumber(payload.oauth_5h_pause_amount_usd);
+    payload.oauth_7d_pause_percent = normalizePositiveOptionalNumber(payload.oauth_7d_pause_percent);
+    payload.oauth_7d_pause_amount_usd = normalizePositiveOptionalNumber(payload.oauth_7d_pause_amount_usd);
     await adminAPI.groups.update(editingGroup.value.id, payload);
     appStore.showSuccess(t("admin.groups.groupUpdated"));
     closeEditModal();

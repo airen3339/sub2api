@@ -15,8 +15,12 @@ export default {
     heroDescription: '无需管理多个订阅账号，一站式接入 Claude、GPT、Gemini 等主流 AI 服务',
     tags: {
       subscriptionToApi: '订阅转 API',
+      heroTag: 'AI API Gateway · 企业级中转',
       stickySession: '会话保持',
       realtimeBilling: '按量计费'
+    },
+    nav: {
+      home: '首页',
     },
     // 用户痛点区块
     painPoints: {
@@ -46,6 +50,7 @@ export default {
       subtitle: '简单三步，开始省心使用 AI'
     },
     features: {
+      title: '核心功能',
       unifiedGateway: '一键接入',
       unifiedGatewayDesc: '获取一个 API 密钥，即可调用所有已接入的 AI 模型，无需分别申请。',
       multiAccount: '稳定可靠',
@@ -106,7 +111,11 @@ export default {
       button: '免费注册'
     },
     footer: {
-      allRightsReserved: '保留所有权利。'
+      allRightsReserved: '保留所有权利。',
+      terms: '服务条款',
+      privacy: '隐私政策',
+      usagePolicy: '使用政策',
+      supportedRegions: '支持国家和地区'
     }
   },
 
@@ -388,6 +397,8 @@ export default {
     channelMonitor: '渠道监控',
     channelStatus: '渠道状态',
     riskControl: '风控中心',
+    monitoring: '站点检测',
+    modelPricing: '模型定价',
   },
 
   // Auth
@@ -1141,6 +1152,49 @@ export default {
     failedToRedeem: '兑换失败，请检查兑换码后重试。',
     subscriptionRefreshFailed: '兑换成功，但订阅状态刷新失败。',
     pleaseEnterCode: '请输入兑换码'
+  },
+
+  // Public Monitoring
+  monitoring: {
+    title: '站点检测',
+    subtitle: '实时查看平台运行状态',
+    overview: '24小时概览',
+    totalRequests: '总请求',
+    successRate: '成功率',
+    errorRate: '错误率',
+    avgLatency: '平均延迟',
+    activeGroups: '活跃分组',
+    groupModels: '分组 × 模型',
+    modelLatency: '模型延迟',
+    noData: '暂无数据',
+    hour: '{h}:00',
+    requests: '请求',
+    latency: '延迟',
+    success: '成功',
+    errors: '错误',
+    model: '模型',
+    group: '分组',
+    p50: 'P50',
+    p95: 'P95',
+    p99: 'P99',
+    ttft: 'TTFT',
+    ms: 'ms',
+  },
+
+  // Public Pricing
+  pricing: {
+    title: '模型定价',
+    description: '查看所有分组及其模型的计费价格（每百万 Token）',
+    perMillionTokens: '每百万 Token',
+    modelName: '模型名称',
+    inputPrice: '输入价格',
+    outputPrice: '输出价格',
+    effectiveInput: '实际输入',
+    effectiveOutput: '实际输出',
+    model: '个模型',
+    models: '个模型',
+    noModelsInGroup: '该分组暂无可用模型',
+    noData: '暂无定价数据',
   },
 
   // Profile
@@ -2105,6 +2159,7 @@ export default {
         name: '名称',
         platform: '平台',
         rateMultiplier: '费率倍数',
+        displayRateMultiplier: '调整费率倍数',
         rpmOverride: 'RPM 覆盖',
         rpmOverrideHint: '该用户在此分组的 RPM 上限；留空 = 使用分组默认；0 = 不限制',
         rateDefault: '默认',
@@ -2135,6 +2190,7 @@ export default {
         description: '描述',
         platform: '平台',
         rateMultiplier: '费率倍数',
+        displayRateMultiplier: '调整费率倍数',
         status: '状态',
         exclusive: '专属分组',
         nameLabel: '分组名称',
@@ -2146,6 +2202,12 @@ export default {
         rpmLimit: '每分钟请求数 (RPM)',
         rpmLimitPlaceholder: '0 表示不限制',
         rpmLimitHint: '每用户在本分组每分钟最大请求数，0 = 不限制；一旦设置即接管该用户的限流（覆盖用户级 rpm_limit）',
+        oauthPauseTitle: 'OAuth 5h / 7d 提前休眠',
+        oauthPauseHint: '账号未单独配置时继承本分组；百分比/金额填 0 或留空表示不启用。',
+        oauth5hPausePercent: '5h 已用百分比',
+        oauth5hPauseAmount: '5h 金额阈值',
+        oauth7dPausePercent: '7d 已用百分比',
+        oauth7dPauseAmount: '7d 金额阈值',
         exclusiveLabel: '专属分组',
         exclusiveHint: '专属分组，可以手动指定给用户',
         platformLabel: '平台限制',
@@ -2171,6 +2233,7 @@ export default {
           '公开分组费率 0.8，您可以创建一个费率 0.7 的专属分组，手动分配给 VIP 用户，让他们享受更优惠的价格。'
       },
       rateMultiplierHint: '1.0 = 标准费率，0.5 = 半价，2.0 = 双倍',
+      displayRateMultiplierHint: '仅用于用户侧创建 API 密钥和可用渠道展示，实际消耗仍按费率倍数扣费',
       platforms: {
         all: '全部平台',
         anthropic: 'Anthropic',
@@ -3223,9 +3286,11 @@ export default {
       testConnection: '测试连接',
       reAuthorize: '重新授权',
       refreshToken: '刷新令牌',
+      refreshingToken: '正在刷新账号「{name}」的令牌...',
       noAccountsYet: '暂无账号',
       createFirstAccount: '添加 AI 平台账号以开始使用 API 网关。',
       tokenRefreshed: 'Token 刷新成功',
+      tokenRefreshedWithProjectWarning: 'Token 已刷新，但暂时未获取到 project_id，系统会稍后自动重试',
       accountDeleted: '账号删除成功',
       rateLimitCleared: '速率限制已清除',
       setupToken: 'Setup Token',
@@ -3430,7 +3495,7 @@ export default {
       failedToLoad: '加载账号列表失败',
       failedToSave: '保存账号失败',
       failedToDelete: '删除账号失败',
-      failedToRefresh: '刷新 Cookie 失败',
+      failedToRefresh: '刷新令牌失败',
       // Create/Edit Account Modal
       platform: '平台',
       accountName: '账号名称',
@@ -3621,6 +3686,14 @@ export default {
 	  autoPause7dDisabled: '禁用 7d 自动暂停',
 	  autoPauseDisabledHint: '开启后该账号永不进入自动暂停（即使全局默认阈值已配置）。',
       // Quota control (Anthropic OAuth/SetupToken only)
+      oauthPause: {
+        title: 'OAuth 5h / 7d 提前休眠',
+        hint: '达到官方窗口已用百分比或窗口标准消费金额后，账号会休眠到官方 reset 时间。0 或留空表示继承分组或不启用。',
+        fiveHourPercent: '5h 已用百分比',
+        fiveHourAmount: '5h 金额阈值',
+        sevenDayPercent: '7d 已用百分比',
+        sevenDayAmount: '7d 金额阈值',
+      },
       quotaControl: {
         title: '配额控制',
         hint: '配置费用窗口、会话限制、客户端亲和等调度控制。',
@@ -4711,6 +4784,69 @@ export default {
           canceled: '已取消'
         }
       }
+    },
+
+    monitoring: {
+      title: '站点检测',
+      description: '账号健康状态、模型延迟与请求量监控',
+      todayRequests: '24小时请求',
+      avgLatency: '平均延迟',
+      errorAccounts: '异常账号',
+      totalGroups: '监控分组',
+      groupHealth: '分组账号健康',
+      groupName: '分组',
+      total: '总计',
+      active: '正常',
+      error: '错误',
+      rateLimited: '限流',
+      overload: '过载',
+      disabled: '禁用',
+      modelLatency: '模型延迟 (24h)',
+      model: '模型',
+      requests: '请求数',
+      success: '成功',
+      errors: '错误',
+      successRate: '成功率',
+      errorAccountsList: '异常账号详情',
+      accountName: '账号',
+      status: '状态',
+      errorMessage: '错误信息',
+      noData: '暂无数据',
+      last24h: '近 24 小时数据',
+      hourlySuccessRate: '24小时成功率趋势'
+    },
+
+    modelPricing: {
+      title: '模型定价',
+      description: '管理所有模型的默认计费价格',
+      search: '搜索模型...',
+      add: '添加定价',
+      edit: '编辑定价',
+      delete: '删除',
+      sync: '从远程同步',
+      syncing: '同步中...',
+      model: '模型',
+      provider: '提供商',
+      inputCost: '输入 ($/百万Token)',
+      outputCost: '输出 ($/百万Token)',
+      source: '来源',
+      locked: '锁定',
+      actions: '操作',
+      remote: '远程',
+      manual: '手动',
+      autoSync: '自动同步',
+      syncNow: '立即同步',
+      lastSynced: '上次同步',
+      createSuccess: '定价条目已创建',
+      updateSuccess: '定价条目已更新',
+      deleteSuccess: '定价条目已删除',
+      syncSuccess: '已从远程同步 {count} 个模型',
+      confirmDelete: '确定删除此定价条目？',
+      confirmBulkDelete: '确定删除选中的 {count} 个条目？',
+      noData: '暂无定价数据',
+      save: '保存',
+      cancel: '取消',
+      bulkDelete: '批量删除',
     },
 
     // Ops Monitoring

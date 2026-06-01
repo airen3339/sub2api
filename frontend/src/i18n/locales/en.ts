@@ -15,8 +15,12 @@ export default {
     heroDescription: 'No need to manage multiple subscriptions. Access Claude, GPT, Gemini and more with a single API key',
     tags: {
       subscriptionToApi: 'Subscription to API',
+      heroTag: 'AI API Gateway · Enterprise Relay',
       stickySession: 'Session Persistence',
       realtimeBilling: 'Pay As You Go'
+    },
+    nav: {
+      home: 'Home',
     },
     // Pain points section
     painPoints: {
@@ -46,6 +50,7 @@ export default {
       subtitle: 'Three simple steps to stress-free AI access'
     },
     features: {
+      title: 'Core Features',
       unifiedGateway: 'One-Click Access',
       unifiedGatewayDesc: 'Get a single API key to call all connected AI models. No separate applications needed.',
       multiAccount: 'Always Reliable',
@@ -106,7 +111,11 @@ export default {
       button: 'Sign Up Free'
     },
     footer: {
-      allRightsReserved: 'All rights reserved.'
+      allRightsReserved: 'All rights reserved.',
+      terms: 'Terms of Service',
+      privacy: 'Privacy Policy',
+      usagePolicy: 'Usage Policy',
+      supportedRegions: 'Supported Regions'
     }
   },
 
@@ -388,6 +397,8 @@ export default {
     channelMonitor: 'Channel Monitor',
     channelStatus: 'Channel Status',
     riskControl: 'Risk Control',
+    monitoring: 'Monitoring',
+    modelPricing: 'Model Pricing',
   },
 
   // Auth
@@ -1137,6 +1148,49 @@ export default {
     failedToRedeem: 'Failed to redeem code. Please check the code and try again.',
     subscriptionRefreshFailed: 'Redeemed successfully, but failed to refresh subscription status.',
     pleaseEnterCode: 'Please enter a redeem code'
+  },
+
+  // Public Monitoring
+  monitoring: {
+    title: 'Platform Monitoring',
+    subtitle: 'Real-time platform health and performance',
+    overview: '24h Overview',
+    totalRequests: 'Total Requests',
+    successRate: 'Success Rate',
+    errorRate: 'Error Rate',
+    avgLatency: 'Avg Latency',
+    activeGroups: 'Active Groups',
+    groupModels: 'Group × Model',
+    modelLatency: 'Model Latency',
+    noData: 'No data available',
+    hour: '{h}:00',
+    requests: 'Requests',
+    latency: 'Latency',
+    success: 'Success',
+    errors: 'Errors',
+    model: 'Model',
+    group: 'Group',
+    p50: 'P50',
+    p95: 'P95',
+    p99: 'P99',
+    ttft: 'TTFT',
+    ms: 'ms',
+  },
+
+  // Public Pricing
+  pricing: {
+    title: 'Model Pricing',
+    description: 'View pricing for all groups and their models (per million tokens)',
+    perMillionTokens: 'Per Million Tokens',
+    modelName: 'Model Name',
+    inputPrice: 'Input Price',
+    outputPrice: 'Output Price',
+    effectiveInput: 'Effective Input',
+    effectiveOutput: 'Effective Output',
+    model: 'model',
+    models: 'models',
+    noModelsInGroup: 'No models available in this group',
+    noData: 'No pricing data available',
   },
 
   // Profile
@@ -2055,6 +2109,7 @@ export default {
         name: 'Name',
         platform: 'Platform',
         rateMultiplier: 'Rate Multiplier',
+        displayRateMultiplier: 'Display Rate Multiplier',
         rpmOverride: 'RPM Override',
         rpmOverrideHint: 'Per-user RPM cap in this group; empty = group default; 0 = unlimited',
         rateDefault: 'default',
@@ -2084,17 +2139,25 @@ export default {
         description: 'Description',
         platform: 'Platform',
         rateMultiplier: 'Rate Multiplier',
+        displayRateMultiplier: 'Display Rate Multiplier',
         status: 'Status',
         exclusive: 'Exclusive Group',
         rpmLimit: 'Requests Per Minute (RPM)',
         rpmLimitPlaceholder: '0 = unlimited',
-        rpmLimitHint: 'Max requests per minute for each user in this group; 0 = unlimited. Once set, it takes over per-user rate limiting in this group (overrides the user-level rpm_limit fallback).'
+        rpmLimitHint: 'Max requests per minute for each user in this group; 0 = unlimited. Once set, it takes over per-user rate limiting in this group (overrides the user-level rpm_limit fallback).',
+        oauthPauseTitle: 'OAuth 5h / 7d Preemptive Pause',
+        oauthPauseHint: 'Accounts inherit this group when not configured individually. Empty or 0 disables a threshold.',
+        oauth5hPausePercent: '5h Used Percent',
+        oauth5hPauseAmount: '5h Amount Threshold',
+        oauth7dPausePercent: '7d Used Percent',
+        oauth7dPauseAmount: '7d Amount Threshold'
       },
       enterGroupName: 'Enter group name',
       optionalDescription: 'Optional description',
       platformHint: 'Select the platform this group is associated with',
       platformNotEditable: 'Platform cannot be changed after creation',
       rateMultiplierHint: 'Cost multiplier for this group (e.g., 1.5 = 150% of base cost)',
+      displayRateMultiplierHint: 'Shown to users when they create API keys or view available channels. Actual usage is still billed with the rate multiplier.',
       exclusiveHint: 'Exclusive group, manually assign to specific users',
       exclusiveTooltip: {
         title: 'What is an exclusive group?',
@@ -3228,9 +3291,11 @@ export default {
       testConnection: 'Test Connection',
       reAuthorize: 'Re-Authorize',
       refreshToken: 'Refresh Token',
+      refreshingToken: 'Refreshing token for "{name}"...',
       noAccountsYet: 'No accounts yet',
       createFirstAccount: 'Create your first account to start using AI services.',
       tokenRefreshed: 'Token refreshed successfully',
+      tokenRefreshedWithProjectWarning: 'Token refreshed, but project_id could not be fetched yet. The system will retry automatically.',
       accountDeleted: 'Account deleted successfully',
       rateLimitCleared: 'Rate limit cleared successfully',
       bulkSchedulableEnabled: 'Successfully enabled scheduling for {count} account(s)',
@@ -3483,6 +3548,14 @@ export default {
 	  autoPause7dDisabled: 'Disable 7d auto-pause',
 	  autoPauseDisabledHint: 'When enabled, this account is never auto-paused (even if a global default threshold is configured).',
       // Quota control (Anthropic OAuth/SetupToken only)
+      oauthPause: {
+        title: 'OAuth 5h / 7d Preemptive Pause',
+        hint: 'When official window usage percent or standard window cost reaches the threshold, the account pauses until the official reset time. Empty or 0 inherits group settings or disables the threshold.',
+        fiveHourPercent: '5h Used Percent',
+        fiveHourAmount: '5h Amount Threshold',
+        sevenDayPercent: '7d Used Percent',
+        sevenDayAmount: '7d Amount Threshold',
+      },
       quotaControl: {
         title: 'Quota Control',
         hint: 'Configure cost window, session limits, client affinity and other scheduling controls.',
@@ -4558,6 +4631,69 @@ export default {
           canceled: 'Canceled'
         }
       }
+    },
+
+    monitoring: {
+      title: 'Platform Monitoring',
+      description: 'Account health, model latency and request monitoring',
+      todayRequests: '24h Requests',
+      avgLatency: 'Avg Latency',
+      errorAccounts: 'Error Accounts',
+      totalGroups: 'Monitored Groups',
+      groupHealth: 'Group Account Health',
+      groupName: 'Group',
+      total: 'Total',
+      active: 'Active',
+      error: 'Error',
+      rateLimited: 'Rate Limited',
+      overload: 'Overloaded',
+      disabled: 'Disabled',
+      modelLatency: 'Model Latency (24h)',
+      model: 'Model',
+      requests: 'Requests',
+      success: 'Success',
+      errors: 'Errors',
+      successRate: 'Success Rate',
+      errorAccountsList: 'Error Account Details',
+      accountName: 'Account',
+      status: 'Status',
+      errorMessage: 'Error Message',
+      noData: 'No data available',
+      last24h: 'Last 24 hours',
+      hourlySuccessRate: '24h Success Rate Trend'
+    },
+
+    modelPricing: {
+      title: 'Model Pricing',
+      description: 'Manage default pricing for all models',
+      search: 'Search models...',
+      add: 'Add Pricing',
+      edit: 'Edit Pricing',
+      delete: 'Delete',
+      sync: 'Sync from Remote',
+      syncing: 'Syncing...',
+      model: 'Model',
+      provider: 'Provider',
+      inputCost: 'Input ($/M Tokens)',
+      outputCost: 'Output ($/M Tokens)',
+      source: 'Source',
+      locked: 'Locked',
+      actions: 'Actions',
+      remote: 'Remote',
+      manual: 'Manual',
+      autoSync: 'Auto Sync',
+      syncNow: 'Sync Now',
+      lastSynced: 'Last Synced',
+      createSuccess: 'Pricing entry created',
+      updateSuccess: 'Pricing entry updated',
+      deleteSuccess: 'Pricing entry deleted',
+      syncSuccess: 'Synced {count} models from remote',
+      confirmDelete: 'Delete this pricing entry?',
+      confirmBulkDelete: 'Delete {count} selected entries?',
+      noData: 'No pricing data available',
+      save: 'Save',
+      cancel: 'Cancel',
+      bulkDelete: 'Bulk Delete',
     },
 
     // Ops Monitoring
