@@ -531,8 +531,9 @@ func chatMessageToResponsesOutput(message ChatMessage) []ResponsesOutput {
 			ID:   generateItemID(),
 			Role: "assistant",
 			Content: []ResponsesContentPart{{
-				Type: "output_text",
-				Text: text,
+				Type:        "output_text",
+				Text:        text,
+				Annotations: EmptyResponsesAnnotations(),
 			}},
 			Status: "completed",
 		})
@@ -558,11 +559,15 @@ func chatMessageToResponsesOutput(message ChatMessage) []ResponsesOutput {
 
 func emptyResponsesMessageOutput() ResponsesOutput {
 	return ResponsesOutput{
-		Type:    "message",
-		ID:      generateItemID(),
-		Role:    "assistant",
-		Content: []ResponsesContentPart{{Type: "output_text", Text: ""}},
-		Status:  "completed",
+		Type: "message",
+		ID:   generateItemID(),
+		Role: "assistant",
+		Content: []ResponsesContentPart{{
+			Type:        "output_text",
+			Text:        "",
+			Annotations: EmptyResponsesAnnotations(),
+		}},
+		Status: "completed",
 	}
 }
 
@@ -1013,8 +1018,9 @@ func (state *ChatCompletionsToResponsesStreamState) chatOutput() []ResponsesOutp
 			ID:   nonEmpty(state.MessageItemID, generateItemID()),
 			Role: "assistant",
 			Content: []ResponsesContentPart{{
-				Type: "output_text",
-				Text: state.Text.String(),
+				Type:        "output_text",
+				Text:        state.Text.String(),
+				Annotations: EmptyResponsesAnnotations(),
 			}},
 			Status: "completed",
 		})
